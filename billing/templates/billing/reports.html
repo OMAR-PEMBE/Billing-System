@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reports</title>
+  <style>
+    body { margin:0; background:#f1f5f9; color:#172033; font-family:Arial,sans-serif; } header { display:flex; justify-content:space-between; padding:18px max(5vw,28px); background:#075985; color:white; } header a { color:white; } main { max-width:1100px; padding:32px max(5vw,28px); margin:auto; } .cards,.grid { display:grid; gap:18px; } .cards { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin:24px 0; } .grid { grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); } section { padding:20px; background:white; border-radius:12px; box-shadow:0 2px 10px #0f172a0d; } .number { margin-top:8px; color:#075985; font-size:1.8rem; font-weight:bold; } table { width:100%; border-collapse:collapse; } th,td { padding:10px 5px; text-align:left; border-bottom:1px solid #e2e8f0; } th { color:#526077; } .muted { color:#526077; }
+  </style>
+</head>
+<body>
+  <header><strong>Wi-Fi Billing</strong><a href="{% url 'billing:dashboard' %}">Dashboard</a></header>
+  <main>
+    <h1>{{ business.name }} reports</h1><p class="muted">Financial and package performance summary.</p>
+    <div class="cards"><section>Invoiced<div class="number">{{ totals.invoiced }}</div></section><section>Collected<div class="number">{{ totals.collected }}</div></section><section>Outstanding<div class="number">{{ totals.outstanding }}</div></section></div>
+    <div class="grid">
+      <section><h2>Collections by payment method</h2><table><tr><th>Method</th><th>Payments</th><th>Total</th></tr>{% for item in payment_methods %}<tr><td>{{ item.label }}</td><td>{{ item.count }}</td><td>{{ item.total }}</td></tr>{% empty %}<tr><td colspan="3">No payments recorded yet.</td></tr>{% endfor %}</table></section>
+      <section><h2>Plan performance</h2><table><tr><th>Package</th><th>Period</th><th>Active</th><th>All</th></tr>{% for item in plan_performance %}<tr><td>{{ item.service_plan__name }}</td><td>{{ item.period_label }}</td><td>{{ item.active_subscriptions }}</td><td>{{ item.subscriptions }}</td></tr>{% empty %}<tr><td colspan="4">No subscriptions yet.</td></tr>{% endfor %}</table></section>
+      <section><h2>Collections by month</h2><table><tr><th>Month</th><th>Total</th></tr>{% for item in monthly_collections %}<tr><td>{{ item.month|date:"F Y" }}</td><td>{{ item.total }}</td></tr>{% empty %}<tr><td colspan="2">No payments recorded yet.</td></tr>{% endfor %}</table></section>
+    </div>
+  </main>
+</body>
+</html>
